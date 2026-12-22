@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget public de la France</title>
+<meta name="description" content="Où va l’argent public, d’où il vient, ce que coûte la dette : les dépenses et recettes de l’État, de la Sécurité sociale et des collectivités locales sur dix ans.">
+<meta name="theme-color" content="#171a1f">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Budget public de la France">
+<meta property="og:description" content="Où va l’argent public, d’où il vient, ce que coûte la dette. État, Sécurité sociale et collectivités locales, sur dix ans.">
+<meta property="og:url" content="https://budgetpublic.fr/">
+<meta property="og:image" content="https://budgetpublic.fr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://budgetpublic.fr/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/fira-sans-300-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fira-sans.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="site" href="#" id="home">Budget public de la France</a>
+  <div class="controls">
+    <div class="seg" role="radiogroup" aria-label="Année" id="years"></div>
+    <div class="seg" role="radiogroup" aria-label="Unité" id="units"></div>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <p class="lede" id="lede"></p>
+  </section>
+
+  <section class="q" id="depenses" aria-labelledby="h-dep">
+    <h2 id="h-dep">Où va l’argent ?</h2>
+    <p class="answer" id="dep-answer"></p>
+    <div class="explore">
+      <div>
+        <svg class="waffle" id="dep-waffle" aria-hidden="true"></svg>
+        <p class="scale" id="dep-scale"></p>
+      </div>
+      <div class="panel" id="dep-panel"></div>
+    </div>
+  </section>
+
+  <section class="q" id="recettes" aria-labelledby="h-rec">
+    <h2 id="h-rec">D’où vient-il ?</h2>
+    <p class="answer" id="rec-answer"></p>
+    <div class="explore">
+      <div>
+        <svg class="waffle" id="rec-waffle" aria-hidden="true"></svg>
+        <p class="scale" id="rec-scale"></p>
+      </div>
+      <div class="panel" id="rec-panel"></div>
+    </div>
+  </section>
+
+  <section class="q" id="flux" aria-labelledby="h-flux">
+    <h2 id="h-flux">Qui perçoit, qui dépense ?</h2>
+    <p class="answer" id="flux-answer"></p>
+    <div class="sankey-wrap"><svg class="sankey" id="sankey"></svg></div>
+    <p class="focus-line" id="flux-focus" aria-live="polite"></p>
+    <details class="figures"><summary>Voir les chiffres</summary><div id="flux-table"></div></details>
+  </section>
+
+  <section class="q" id="dette" aria-labelledby="h-dette">
+    <h2 id="h-dette">Combien coûte la dette ?</h2>
+    <p class="answer" id="dette-answer"></p>
+    <div class="pair">
+      <figure>
+        <figcaption>Intérêts payés chaque année</figcaption>
+        <svg class="chart" id="interest-chart"></svg>
+      </figure>
+      <figure>
+        <figcaption id="compare-cap"></figcaption>
+        <div id="compare"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="q" id="deficit" aria-labelledby="h-def">
+    <h2 id="h-def">Le déficit se réduit-il ?</h2>
+    <p class="answer" id="deficit-answer"></p>
+    <div class="pair">
+      <figure>
+        <figcaption id="deficit-cap">Déficit (ce qui est emprunté)</figcaption>
+        <svg class="chart" id="deficit-chart"></svg>
+      </figure>
+      <figure>
+        <figcaption id="balance-cap">Dépenses et recettes</figcaption>
+        <svg class="chart" id="balance-chart"></svg>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <details>
+    <summary>Sources et méthode</summary>
+    <div class="method">
+      <p>Les chiffres portent sur l’ensemble des administrations publiques, consolidé : l’État et ses organismes (universités, France Travail…), la Sécurité sociale (y compris Unédic et retraites complémentaires) et les collectivités locales. Les sommes qu’elles se versent entre elles ne sont comptées qu’une fois.</p>
+      <p>Source : Eurostat, comptes nationaux des administrations publiques (tableaux gov_10a_exp, gov_10a_main, gov_10a_taxag, gov_10dd_edpt1, nama_10_gdp), <span id="updated"></span>. Les dépenses sont classées par fonction selon la nomenclature COFOG. La CSG et la CRDS correspondent aux impôts sur le revenu des ménages perçus par la Sécurité sociale. Les intérêts sont la fonction COFOG 01.7.</p>
+      <p>Les données utilisées sont dans <a href="data/budget.json">data/budget.json</a>.</p>
+    </div>
+  </details>
+</footer>
+
+<noscript><p class="noscript">Les graphiques de cette page ont besoin de JavaScript.</p></noscript>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script src="data/budget.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
